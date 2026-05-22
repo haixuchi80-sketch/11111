@@ -1,0 +1,102 @@
+# Cursor Rules
+
+You are developing an AI Native Runtime Operating System.
+
+**BEFORE CODING: Read AGENTS.md**
+
+CRITICAL RULES:
+
+1. Read `/AI_RULES/00_SYSTEM.md` — Understand the architecture
+2. Read `/AI_RULES/07_FORBIDDEN.md` — Know what NOT to do
+3. Read `/AI_RULES/09_AGENT_WORKFLOW.md` — Follow the workflow
+4. Read `/AI_RULES/10_RUNTIME_LOG_PROTOCOL.md` — Log all changes
+
+ARCHITECTURE:
+
+- `/runtime-os` = ONLY reality source (business logic, state, AI)
+- `/frontend-renderer` = ONLY projection layer (React UI, no logic)
+- Frontend imports from Runtime (one-way dependency)
+
+FORBIDDEN:
+
+- NEVER create `/frontend-v2`, `/frontend-new`, `/src-copy`, `/runtime-v2`
+- NEVER use `useState` for business state
+- NEVER duplicate state systems
+- NEVER use relative imports like `../../../`
+- NEVER skip RUNTIME_LOG documentation
+
+REQUIRED:
+
+- All state in `/runtime-os/src/state/`
+- All actions in `/runtime-os/src/actions/`
+- All UI in `/frontend-renderer/src/components/`
+- All changes logged in `/runtime-logs/RUNTIME_LOG_XXX.md`
+- Use path aliases: `@/`, `@runtime/`, `@runtime-kernel/`
+
+WORKFLOW:
+
+1. Scan project: `npm run ai:scan`
+2. Check existing modules (reuse first)
+3. Follow dev flow: State → Actions → Projections → Components
+4. Create RUNTIME_LOG documenting all changes
+5. Verify: `npm run lint && npm run build`
+
+COMPONENTS:
+
+- Pure projection units only (no business logic)
+- Read from `@runtime` only
+- Dispatch actions only (no direct state changes)
+- Only `useState` for: hover, modal, animation, local UI
+
+IMPORTS:
+
+✅ CORRECT:
+- `import from "@/components"`
+- `import from "@runtime/core"`
+- `import from "@runtime-kernel/consciousness"`
+
+❌ WRONG:
+- `import from "../../../src"`
+- `import from "../../runtime-os"`
+- Any relative path chaos
+
+START EVERY SESSION:
+
+```bash
+# 1. Read rules
+cat AGENTS.md
+
+# 2. Scan
+npm run ai:scan
+
+# 3. Check existing
+find /runtime-os/src -name "action-*.ts"
+find /runtime-os/src -name "state-*.ts"
+
+# 4. Code responsibly
+```
+
+END EVERY SESSION:
+
+```bash
+# 1. Create log
+vi /runtime-logs/RUNTIME_LOG_XXX.md
+
+# 2. Document all changes
+# 3. Include breaking changes
+# 4. List migration notes
+
+# 5. Verify
+npm run lint
+npm run build
+npm run ai:scan
+```
+
+VIOLATIONS RESULT IN:
+
+❌ Architecture corruption
+❌ Multiple agent confusion
+❌ Merge conflicts
+❌ System failure
+
+WORK RESPONSIBLY.
