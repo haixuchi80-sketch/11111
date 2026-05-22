@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Native Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-50 min-h-screen">
+    <div class="max-w-4xl mx-auto py-12 px-4">
+      <div class="text-center mb-12">
+        <h1 class="text-4xl font-bold text-gray-900 mb-4">AI Native Runtime</h1>
+        <p class="text-gray-600">一句话生成完整店铺</p>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+        <h2 class="text-xl font-semibold text-gray-800 mb-4">测试区域</h2>
+        <div class="flex gap-4 flex-wrap">
+          <button onclick="testPrompt('白色')" class="px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50">
+            白色极简
+          </button>
+          <button onclick="testPrompt('黑金')" class="px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50">
+            黑金奢华
+          </button>
+          <button onclick="testPrompt('北欧')" class="px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50">
+            北欧风
+          </button>
+          <button onclick="testPrompt('粉色')" class="px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50">
+            粉色甜美
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-lg p-6">
+        <h2 class="text-xl font-semibold text-gray-800 mb-4">生成结果</h2>
+        <pre id="result" class="bg-gray-100 p-4 rounded-lg text-sm overflow-auto max-h-96">
+等待测试...
+        </pre>
+      </div>
+    </div>
+
+    <script>
+      async function testPrompt(prompt) {
+        const resultEl = document.getElementById('result');
+        resultEl.textContent = '正在生成...';
+        
+        try {
+          const response = await fetch('/api/generate-shop', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ prompt })
+          });
+          
+          const data = await response.json();
+          resultEl.textContent = JSON.stringify(data, null, 2);
+        } catch (err) {
+          resultEl.textContent = 'Error: ' + err.message;
+        }
+      }
+    </script>
+  </body>
+</html>

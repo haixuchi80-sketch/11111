@@ -1,0 +1,6 @@
+{
+  "name": "AI Native Runtime Engine",
+  "description": "An interactive, visual AI Native Commerce Operating Runtime Engine featuring AST schemas, deterministic action engines, validation middlewares, snapshot replays, state diff computing, and adaptive components with server-side Gemini generation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
